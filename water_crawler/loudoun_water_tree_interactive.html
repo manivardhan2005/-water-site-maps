@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree Visualization: loudoun_water</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f6f8;
+        }
+        .node circle {
+            fill: #999;
+            stroke: steelblue;
+            stroke-width: 1.5px;
+            cursor: pointer;
+        }
+        .node text {
+            font: 12px sans-serif;
+        }
+        .link {
+            fill: none;
+            stroke: #ccc;
+            stroke-width: 1.5px;
+        }
+        .node--internal circle {
+            fill: #555;
+        }
+        .node--internal text {
+            text-shadow: 0 1px 0 #fff, 0 -1px 0 #fff, 1px 0 0 #fff, -1px 0 0 #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Site Structure: loudoun_water</h1>
+    <p>Click nodes to expand/collapse. Zoom and pan enabled.</p>
+    <div id="tree-container"></div>
+    
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script>
+        const treeData = [{"children": [{"name": "https://www.loudounwater.org/privacy-data-security", "title": "Privacy and Data Security", "url": "https://www.loudounwater.org/privacy-data-security"}, {"name": "https://www.loudounwater.org/maps-directions-0", "title": "Maps & Directions", "url": "https://www.loudounwater.org/maps-directions-0"}, {"children": [{"children": [{"name": "https://www.loudounwater.org/content/aquiary-tourguest-speaker-request", "title": "Aquiary Tour/Guest Speaker Request", "url": "https://www.loudounwater.org/content/aquiary-tourguest-speaker-request"}], "name": "https://www.loudounwater.org/excursiones", "title": "Excursiones", "url": "https://www.loudounwater.org/excursiones"}, {"name": "https://www.loudounwater.org/calidad-del-agua", "title": "Calidad del Agua", "url": "https://www.loudounwater.org/calidad-del-agua"}, {"name": "https://www.loudounwater.org/lo-que-hay-que-mantener-fuera-de-su-drenaje", "title": "Lo que hay que mantener fuera de su drenaje", "url": "https://www.loudounwater.org/lo-que-hay-que-mantener-fuera-de-su-drenaje"}, {"name": "https://www.loudounwater.org/desactivaci%C3%B3n-de-suministro-de-agua-en-su-hogar", "title": "Desactivaci\u00f3n de Suministro de Agua en su hogar", "url": "https://www.loudounwater.org/desactivaci%C3%B3n-de-suministro-de-agua-en-su-hogar"}, {"name": "https://www.loudounwater.org/proteja-sus-tuber%C3%ADas", "title": "Proteja sus tuber\u00edas", "url": "https://www.loudounwater.org/proteja-sus-tuber%C3%ADas"}, {"name": "https://www.loudounwater.org/detecci%C3%B3n-de-fugas", "title": "Detecci\u00f3n de Fugas", "url": "https://www.loudounwater.org/detecci%C3%B3n-de-fugas"}, {"children": [{"children": [{"name": "https://www.loudounwater.org/community/epa-watersense", "title": "EPA WaterSense", "url": "https://www.loudounwater.org/community/epa-watersense"}, {"children": [{"children": [{"children": [{"children": [{"children": [{"name": "https://www.loudounwater.org/about/submit-request-public-records", "title": "Submit a Request for Public Records", "url": "https://www.loudounwater.org/about/submit-request-public-records"}, {"name": "https://www.loudounwater.org/about/department-directory", "title": "Department Directory", "url": "https://www.loudounwater.org/about/department-directory"}, {"name": "https://www.loudounwater.org/about/annual-comprehensive-financial-reports", "title": "Annual Comprehensive Financial Reports", "url": "https://www.loudounwater.org/about/annual-comprehensive-financial-reports"}], "name": "https://www.loudounwater.org/about/loudoun-water-facilities", "title": "Loudoun Water Facilities", "url": "https://www.loudounwater.org/about/loudoun-water-facilities"}], "name": "https://www.loudounwater.org/news/virginias-drinking-water-wastewater-professionals-appreciation-day", "title": "Virginia's Drinking Water and Wastewater Professionals Appreciation Day", "url": "https://www.loudounwater.org/news/virginias-drinking-water-wastewater-professionals-appreciation-day"}], "name": "https://www.loudounwater.org/community/news?page=1", "title": "Loudoun Water News", "url": "https://www.loudounwater.org/community/news?page=1"}, {"name": "https://www.loudounwater.org/news/area-water-utilities-response-potomac-river-sheen", "title": "Area water utilities' response to Potomac River sheen", "url": "https://www.loudounwater.org/news/area-water-utilities-response-potomac-river-sheen"}, {"name": "https://www.loudounwater.org/news/dale-c-hammes-administration-building-naming-ceremony", "title": "Dale C. Hammes Administration Building Naming Ceremony", "url": "https://www.loudounwater.org/news/dale-c-hammes-administration-building-naming-ceremony"}], "name": "https://www.loudounwater.org/community/news", "title": "Loudoun Water News", "url": "https://www.loudounwater.org/community/news"}], "name": "https://www.loudounwater.org/community/content/contact-us", "title": "In My Community", "url": "https://www.loudounwater.org/community/content/contact-us"}, {"children": [{"name": "https://www.loudounwater.org/tour-faqs", "title": "Tour FAQs", "url": "https://www.loudounwater.org/tour-faqs"}], "name": "https://www.loudounwater.org/community/visit-our-exhibit", "title": "Visit our Exhibit", "url": "https://www.loudounwater.org/community/visit-our-exhibit"}], "name": "https://www.loudounwater.org/community/wise-water-use", "title": "Wise Water Use", "url": "https://www.loudounwater.org/community/wise-water-use"}], "name": "https://www.loudounwater.org/conservaci%C3%B3n", "title": "Conservaci\u00f3n", "url": "https://www.loudounwater.org/conservaci%C3%B3n"}, {"children": [{"name": "https://www.loudounwater.org/schedule-rates-residential-customers", "title": "Schedule of Rates for Residential Customers", "url": "https://www.loudounwater.org/schedule-rates-residential-customers"}], "name": "https://www.loudounwater.org/tarifas-y-facturaci%C3%B3n", "title": "Tarifas y Facturaci\u00f3n", "url": "https://www.loudounwater.org/tarifas-y-facturaci%C3%B3n"}], "name": "https://www.loudounwater.org/en-espa%C3%B1ol", "title": "En Espa\u00f1ol", "url": "https://www.loudounwater.org/en-espa%C3%B1ol"}], "name": "https://www.loudounwater.org/", "title": "loudounwater.org", "url": "https://www.loudounwater.org/"}];
+        
+        // If we have multiple roots, pick the largest one or create a dummy root
+        let rootData;
+        if (treeData.length > 1) {
+            // Find the likely real root (usually the shortest URL or the one matching the domain)
+            // For now, let's just create a super-root if needed, or just allow the user to see the first big one.
+            // Let's create a synthetic root.
+            rootData = { "name": "ROOT", "title": "All Roots", "children": treeData };
+        } else if (treeData.length === 1) {
+            rootData = treeData[0];
+        } else {
+            document.body.innerHTML += "<p>No data found.</p>";
+            throw new Error("No data");
+        }
+
+        const width = window.innerWidth - 40;
+        const height = window.innerHeight - 100;
+
+        const svg = d3.select("#tree-container").append("svg")
+            .attr("width", width)
+            .attr("height", height)
+            .call(d3.zoom().on("zoom", (event) => {
+                g.attr("transform", event.transform);
+            }))
+            .append("g")
+            .attr("transform", "translate(100,0)"); // Start with some padding
+
+        const g = svg.append("g");
+
+        let i = 0,
+            duration = 750,
+            root;
+
+        // Declares a tree layout and assigns the size
+        const treeMap = d3.tree().nodeSize([25, 200]); # Height, Width spacing
+
+        // Assigns parent, children, height, depth
+        root = d3.hierarchy(rootData, function(d) { return d.children; });
+        root.x0 = height / 2;
+        root.y0 = 0;
+
+        // Collapse after the second level
+        if (root.children) {
+            root.children.forEach(collapse);
+        }
+
+        update(root);
+
+        function collapse(d) {
+            if(d.children) {
+                d._children = d.children;
+                d._children.forEach(collapse);
+                d.children = null;
+            }
+        }
+
+        function update(source) {
+
+            // Assigns the x and y position for the nodes
+            const treeData = treeMap(root);
+
+            // Compute the new tree layout
+            const nodes = treeData.descendants(),
+                links = treeData.links();
+
+            // Normalize for fixed-depth
+            nodes.forEach(function(d){ d.y = d.depth * 250 });
+
+            // ****************** Nodes section ******************
+
+            // Update the nodes...
+            const node = g.selectAll('g.node')
+                .data(nodes, function(d) {return d.id || (d.id = ++i); });
+
+            // Enter any new modes at the parent's previous position.
+            const nodeEnter = node.enter().append('g')
+                .attr('class', 'node')
+                .attr("transform", function(d) {
+                    return "translate(" + source.y0 + "," + source.x0 + ")";
+                })
+                .on('click', click);
+
+            // Add Circle for the nodes
+            nodeEnter.append('circle')
+                .attr('class', 'node')
+                .attr('r', 1e-6)
+                .style("fill", function(d) {
+                    return d._children ? "lightsteelblue" : "#fff";
+                });
+
+            // Add labels for the nodes
+            nodeEnter.append('text')
+                .attr("dy", ".35em")
+                .attr("x", function(d) {
+                    return d.children || d._children ? -13 : 13;
+                })
+                .attr("text-anchor", function(d) {
+                    return d.children || d._children ? "end" : "start";
+                })
+                .text(function(d) { return d.data.title || d.data.name; });
+            
+            // Tooltip for URL
+            nodeEnter.append('title').text(d => d.data.name);
+
+            // UPDATE
+            const nodeUpdate = node.merge(nodeEnter);
+
+            // Transition to the proper position for the node
+            nodeUpdate.transition()
+                .duration(duration)
+                .attr("transform", function(d) { 
+                    return "translate(" + d.y + "," + d.x + ")";
+                });
+
+            // Update the node attributes and style
+            nodeUpdate.select('circle.node')
+                .attr('r', 6)
+                .style("fill", function(d) {
+                    return d._children ? "lightsteelblue" : "#fff";
+                })
+                .attr('cursor', 'pointer');
+
+
+            // Remove any exiting nodes
+            const nodeExit = node.exit().transition()
+                .duration(duration)
+                .attr("transform", function(d) {
+                    return "translate(" + source.y + "," + source.x + ")";
+                })
+                .remove();
+
+            nodeExit.select('circle')
+                .attr('r', 1e-6);
+
+            nodeExit.select('text')
+                .style('fill-opacity', 1e-6);
+
+            // ****************** links section ******************
+
+            // Update the links...
+            const link = g.selectAll('path.link')
+                .data(links, function(d) { return d.id; });
+
+            // Enter any new links at the parent's previous position.
+            const linkEnter = link.enter().insert('path', "g")
+                .attr("class", "link")
+                .attr('d', function(d){
+                    const o = {x: source.x0, y: source.y0}
+                    return diagonal(o, o)
+                });
+
+            // UPDATE
+            const linkUpdate = link.merge(linkEnter);
+
+            // Transition back to the parent element position
+            linkUpdate.transition()
+                .duration(duration)
+                .attr('d', function(d){ return diagonal(d, d.parent) });
+
+            // Remove any exiting links
+            const linkExit = link.exit().transition()
+                .duration(duration)
+                .attr('d', function(d) {
+                    const o = {x: source.x, y: source.y}
+                    return diagonal(o, o)
+                })
+                .remove();
+
+            // Store the old positions for transition.
+            nodes.forEach(function(d){
+                d.x0 = d.x;
+                d.y0 = d.y;
+            });
+
+            // Creates a curved (diagonal) path from parent to the child nodes
+            function diagonal(s, d) {
+
+                path = `M ${s.y} ${s.x}
+                        C ${ (s.y + d.y) / 2 } ${s.x},
+                          ${ (s.y + d.y) / 2 } ${d.x},
+                          ${d.y} ${d.x}`
+
+                return path
+            }
+
+            // Toggle children on click.
+            function click(event, d) {
+                if (d.children) {
+                    d._children = d.children;
+                    d.children = null;
+                } else {
+                    d.children = d._children;
+                    d._children = null;
+                }
+                update(d);
+            }
+        }
+
+    </script>
+</body>
+</html>
+    

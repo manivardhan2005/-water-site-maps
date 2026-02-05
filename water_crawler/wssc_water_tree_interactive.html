@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree Visualization: wssc_water</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f6f8;
+        }
+        .node circle {
+            fill: #999;
+            stroke: steelblue;
+            stroke-width: 1.5px;
+            cursor: pointer;
+        }
+        .node text {
+            font: 12px sans-serif;
+        }
+        .link {
+            fill: none;
+            stroke: #ccc;
+            stroke-width: 1.5px;
+        }
+        .node--internal circle {
+            fill: #555;
+        }
+        .node--internal text {
+            text-shadow: 0 1px 0 #fff, 0 -1px 0 #fff, 1px 0 0 #fff, -1px 0 0 #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Site Structure: wssc_water</h1>
+    <p>Click nodes to expand/collapse. Zoom and pan enabled.</p>
+    <div id="tree-container"></div>
+    
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script>
+        const treeData = [{"children": [{"name": "https://gisportal.wsscwater.com/iyn/", "title": "", "url": "https://gisportal.wsscwater.com/iyn/"}, {"name": "https://www.wsscwater.com/wssc-waters-non-discrimination-statement", "title": "WSSC Water\u2019s Non-discrimination Statement", "url": "https://www.wsscwater.com/wssc-waters-non-discrimination-statement"}, {"name": "https://www.wsscwater.com/website-accessibility", "title": "Website Accessibility", "url": "https://www.wsscwater.com/website-accessibility"}, {"name": "https://gisportal.wsscwater.com/portal/apps/webappviewer/index.html?id=5c648a5ab4554e65b24b4816ddad7edc", "title": "ArcGIS Web Application", "url": "https://gisportal.wsscwater.com/portal/apps/webappviewer/index.html?id=5c648a5ab4554e65b24b4816ddad7edc"}, {"name": "https://www.wsscwater.com/privacy-policy", "title": "Privacy Policy", "url": "https://www.wsscwater.com/privacy-policy"}, {"children": [{"name": "https://fnl.wsscwater.com/JDICMFNOL/ResumeClaims.aspx", "title": "Submit a Claim", "url": "https://fnl.wsscwater.com/JDICMFNOL/ResumeClaims.aspx"}, {"name": "https://fnl.wsscwater.com/JDICMFNOL/CheckClaimStatus.aspx", "title": "Submit a Claim", "url": "https://fnl.wsscwater.com/JDICMFNOL/CheckClaimStatus.aspx"}], "name": "https://fnl.wsscwater.com/JDICMFNOL/EmailValidation.aspx", "title": "Submit a Claim", "url": "https://fnl.wsscwater.com/JDICMFNOL/EmailValidation.aspx"}, {"name": "https://www.wsscwater.com/directory", "title": "Contact Us Directory", "url": "https://www.wsscwater.com/directory"}, {"children": [{"children": [{"children": [{"children": [{"children": [{"name": "https://www.wsscwater.com/work-with-us/permit-services/service-connection-forms", "title": "Service Connection Forms & Documents", "url": "https://www.wsscwater.com/work-with-us/permit-services/service-connection-forms"}, {"name": "https://www.wsscwater.com/work-with-us/permit-services/connecting-wssc-water", "title": "Connecting to WSSC Water", "url": "https://www.wsscwater.com/work-with-us/permit-services/connecting-wssc-water"}], "name": "https://www.wsscwater.com/work-with-us/design-and-construction/contact-development-services", "title": "Contact Development Services", "url": "https://www.wsscwater.com/work-with-us/design-and-construction/contact-development-services"}, {"name": "https://www.wsscwater.com/work-with-us/design-and-construction/site-utility-forms", "title": "Site Utility Forms", "url": "https://www.wsscwater.com/work-with-us/design-and-construction/site-utility-forms"}, {"name": "https://www.wsscwater.com/work-with-us/design-and-construction/construction-phase-3", "title": "Construction (Phase 3)", "url": "https://www.wsscwater.com/work-with-us/design-and-construction/construction-phase-3"}, {"name": "https://www.wsscwater.com/work-with-us/design-and-construction/planning-phase-1-forms", "title": "Planning (Phase 1) Forms", "url": "https://www.wsscwater.com/work-with-us/design-and-construction/planning-phase-1-forms"}], "name": "https://www.wsscwater.com/work-with-us/design-and-construction/design-phase-two-forms", "title": "Design (Phase 2) Forms", "url": "https://www.wsscwater.com/work-with-us/design-and-construction/design-phase-two-forms"}, {"name": "https://www.wsscwater.com/work-us/design-and-construction/bonds-and-insurance/bonds-insurance-frequently-asked-questions", "title": "Bonds & Insurance - Frequently Asked Questions", "url": "https://www.wsscwater.com/work-us/design-and-construction/bonds-and-insurance/bonds-insurance-frequently-asked-questions"}, {"children": [{"children": [{"name": "https://www.wsscwater.com/work-with-us/codes-standards-policies-and-procedures/wssc-civil-drafting-standards", "title": "WSSC Civil Drafting Standards", "url": "https://www.wsscwater.com/work-with-us/codes-standards-policies-and-procedures/wssc-civil-drafting-standards"}], "name": "https://www.wsscwater.com/pipelinedesign", "title": "Pipeline Design Manual", "url": "https://www.wsscwater.com/pipelinedesign"}, {"name": "https://www.wsscwater.com/work-with-us/codes-standards-policies-and-procedures/development-services-general-conditions", "title": "Development Services General Conditions", "url": "https://www.wsscwater.com/work-with-us/codes-standards-policies-and-procedures/development-services-general-conditions"}, {"name": "https://www.wsscwater.com/work-us/codes-standards-policies-and-procedures/standard-details-construction", "title": "Standard Details for Construction", "url": "https://www.wsscwater.com/work-us/codes-standards-policies-and-procedures/standard-details-construction"}], "name": "https://www.wsscwater.com/codebooks", "title": "Plumbing & Fuel Gas Codes", "url": "https://www.wsscwater.com/codebooks"}], "name": "https://www.wsscwater.com/bonds", "title": "Bonds and Insurance", "url": "https://www.wsscwater.com/bonds"}, {"name": "https://www.wsscwater.com/work-with-us/contracting/solicitation-list", "title": "Solicitation List", "url": "https://www.wsscwater.com/work-with-us/contracting/solicitation-list"}], "name": "https://www.wsscwater.com/work-with-us/contracting/bid-solicitation-opportunities", "title": "Bid Solicitation Opportunities", "url": "https://www.wsscwater.com/work-with-us/contracting/bid-solicitation-opportunities"}, {"children": [{"children": [{"name": "https://www.wsscwater.com/person/terrence-stafford", "title": "Terrence Stafford", "url": "https://www.wsscwater.com/person/terrence-stafford"}, {"name": "https://www.wsscwater.com/person/kiyon-harley", "title": "Kiyon Harley", "url": "https://www.wsscwater.com/person/kiyon-harley"}], "name": "https://www.wsscwater.com/who-we-are/our-leadership/general-managerceo/external-affairs/office-supplier-diversity-inclusion", "title": "Office of Supplier Diversity & Inclusion", "url": "https://www.wsscwater.com/who-we-are/our-leadership/general-managerceo/external-affairs/office-supplier-diversity-inclusion"}, {"name": "https://www.wsscwater.com/work-us/procurement-overview/procurement-faqs", "title": "Procurement FAQs", "url": "https://www.wsscwater.com/work-us/procurement-overview/procurement-faqs"}, {"name": "https://www.wsscwater.com/supplierdiversity", "title": "Supplier Diversity & Inclusion", "url": "https://www.wsscwater.com/supplierdiversity"}, {"children": [{"name": "https://www.wsscwater.com/who-we-are/our-leadership/procurement-office", "title": "Procurement Office", "url": "https://www.wsscwater.com/who-we-are/our-leadership/procurement-office"}], "name": "https://www.wsscwater.com/work-us/procurement/procurement-overview/contracting-terms-and-conditions", "title": "Contracting Terms and Conditions", "url": "https://www.wsscwater.com/work-us/procurement/procurement-overview/contracting-terms-and-conditions"}], "name": "https://www.wsscwater.com/contracts", "title": "Solicitation Information", "url": "https://www.wsscwater.com/contracts"}, {"children": [{"name": "https://www.wsscwater.com/performancereport", "title": "Supplier Diversity Performance Reports", "url": "https://www.wsscwater.com/performancereport"}, {"children": [{"name": "https://www.wsscwater.com/work-us/procurement/procurementosdi-hosted-outreach-events", "title": "Procurement/OSDI-Hosted Outreach Events", "url": "https://www.wsscwater.com/work-us/procurement/procurementosdi-hosted-outreach-events"}], "name": "https://www.wsscwater.com/tapin", "title": "Tap IN Supplier Development/Strategic Outreach", "url": "https://www.wsscwater.com/tapin"}, {"name": "https://www.wsscwater.com/work-us/supplier-diversity-and-inclusion/compliance-resources", "title": "Compliance & Resources", "url": "https://www.wsscwater.com/work-us/supplier-diversity-and-inclusion/compliance-resources"}, {"children": [{"name": "https://www.wsscwater.com/work-us/contracting/supplier-diversity-and-inclusion/disparity-study/2005-disparity-study", "title": "2005 Disparity Study", "url": "https://www.wsscwater.com/work-us/contracting/supplier-diversity-and-inclusion/disparity-study/2005-disparity-study"}], "name": "https://www.wsscwater.com/disparitystudy", "title": "Disparity Study", "url": "https://www.wsscwater.com/disparitystudy"}], "name": "https://www.wsscwater.com/smallandminoritybusiness", "title": "SLBE and MBE Programs", "url": "https://www.wsscwater.com/smallandminoritybusiness"}], "name": "https://www.wsscwater.com/supplier", "title": "Supplier Portal", "url": "https://www.wsscwater.com/supplier"}, {"name": "https://www.wsscwater.com/intern", "title": "Internships", "url": "https://www.wsscwater.com/intern"}, {"children": [{"children": [{"name": "https://www.wsscwater.com/events/holiday/2026/christmas-day-closed", "title": "Christmas Day - CLOSED", "url": "https://www.wsscwater.com/events/holiday/2026/christmas-day-closed"}, {"name": "https://www.wsscwater.com/events/holiday/2026/day-after-thanksgiving-closed", "title": "Day After Thanksgiving - CLOSED", "url": "https://www.wsscwater.com/events/holiday/2026/day-after-thanksgiving-closed"}, {"name": "https://www.wsscwater.com/events/holiday/2026/thanksgiving-day-closed", "title": "Thanksgiving Day - CLOSED", "url": "https://www.wsscwater.com/events/holiday/2026/thanksgiving-day-closed"}, {"name": "https://www.wsscwater.com/events/holiday/2026/veterans-day-closed", "title": "Veterans Day - CLOSED", "url": "https://www.wsscwater.com/events/holiday/2026/veterans-day-closed"}], "name": "https://www.wsscwater.com/events?type%5B513%5D=513", "title": "Events", "url": "https://www.wsscwater.com/events?type%5B513%5D=513"}], "name": "https://www.wsscwater.com/events/holiday/2026/presidents-day-closed", "title": "Presidents Day - CLOSED", "url": "https://www.wsscwater.com/events/holiday/2026/presidents-day-closed"}, {"children": [{"children": [{"children": [{"children": [{"name": "https://www.wsscwater.com/berger-scholarship-criteria", "title": "Berger Scholarship Criteria", "url": "https://www.wsscwater.com/berger-scholarship-criteria"}], "name": "https://www.wsscwater.com/berger", "title": "Berger Scholarship", "url": "https://www.wsscwater.com/berger"}], "name": "https://www.wsscwater.com/work-with-us/careers/scholarships", "title": "Scholarships", "url": "https://www.wsscwater.com/work-with-us/careers/scholarships"}], "name": "https://www.wsscwater.com/scholarship", "title": "Commissioners' Engineering Scholarship Program", "url": "https://www.wsscwater.com/scholarship"}, {"name": "https://www.wsscwater.com/events?type%5B259%5D=259", "title": "Events", "url": "https://www.wsscwater.com/events?type%5B259%5D=259"}], "name": "https://www.wsscwater.com/events/miscellaneous/2026/commissioners-engineering-scholarship-program-application-available", "title": "Commissioners' Engineering Scholarship Program Application Available", "url": "https://www.wsscwater.com/events/miscellaneous/2026/commissioners-engineering-scholarship-program-application-available"}, {"children": [{"children": [{"name": "https://www.wsscwater.com/who-we-are/our-governance/corporate-secretary", "title": "Corporate Secretary", "url": "https://www.wsscwater.com/who-we-are/our-governance/corporate-secretary"}], "name": "https://www.wsscwater.com/person/julianne-montes-de-oca", "title": "Julianne Montes De Oca", "url": "https://www.wsscwater.com/person/julianne-montes-de-oca"}], "name": "https://www.wsscwater.com/who-we-are/our-governance/julianne-montes-de-oca/maryland-public-information-act", "title": "Maryland Public Information Act", "url": "https://www.wsscwater.com/who-we-are/our-governance/julianne-montes-de-oca/maryland-public-information-act"}, {"children": [{"children": [{"name": "https://www.wsscwater.com/community-project-meetings-2024", "title": "Community Project Meetings - 2024", "url": "https://www.wsscwater.com/community-project-meetings-2024"}, {"name": "https://www.wsscwater.com/node/676", "title": "Community Project Meetings - 2023", "url": "https://www.wsscwater.com/node/676"}, {"name": "https://www.wsscwater.com/2022community-project-meetings", "title": "Community Project Meetings - 2022", "url": "https://www.wsscwater.com/2022community-project-meetings"}, {"name": "https://www.wsscwater.com/projectmeetings2021", "title": "Community Project Meetings - 2021", "url": "https://www.wsscwater.com/projectmeetings2021"}, {"name": "https://www.wsscwater.com/projectmeetings2020", "title": "Community Project Meetings - 2020", "url": "https://www.wsscwater.com/projectmeetings2020"}], "name": "https://www.wsscwater.com/projectmeetings", "title": "Community Project Meetings", "url": "https://www.wsscwater.com/projectmeetings"}, {"name": "https://www.wsscwater.com/events?type%5B267%5D=267", "title": "Events", "url": "https://www.wsscwater.com/events?type%5B267%5D=267"}], "name": "https://www.wsscwater.com/events/project-outreach-event/2026/beaverdam-low-impact-environmentally-sensitive-area-project-0", "title": "Beaverdam Low-Impact Environmentally Sensitive Area Project #CI7583A23 Community Meeting", "url": "https://www.wsscwater.com/events/project-outreach-event/2026/beaverdam-low-impact-environmentally-sensitive-area-project-0"}, {"children": [{"name": "https://www.wsscwater.com/patuxentrwp", "title": "Patuxent 48\" Raw Water Pipeline", "url": "https://www.wsscwater.com/patuxentrwp"}], "name": "https://www.wsscwater.com/events/project-outreach-event/2026/community-update-meeting-independent-evaluation-and-audit-wssc", "title": "Community Update Meeting: Independent Evaluation and Audit of WSSC Water's 48\" Patuxent Raw Water Main Replacement Project (Bond Mill Road Project)", "url": "https://www.wsscwater.com/events/project-outreach-event/2026/community-update-meeting-independent-evaluation-and-audit-wssc"}, {"children": [{"name": "https://www.wsscwater.com/board-of-ethics-meetings", "title": "Board of Ethics Meetings", "url": "https://www.wsscwater.com/board-of-ethics-meetings"}], "name": "https://www.wsscwater.com/events/board-ethics-meetings/2026/board-ethics-meeting-february-11", "title": "Board of Ethics Meeting, February 11", "url": "https://www.wsscwater.com/events/board-ethics-meetings/2026/board-ethics-meeting-february-11"}, {"name": "https://www.wsscwater.com/events/project-outreach-event/2026/regency-drive-and-victory-lane-sewer-rehabilitation-projects", "title": "Regency Dr. & Victory Ln. Sewer Rehabilitation Projects Community Meeting", "url": "https://www.wsscwater.com/events/project-outreach-event/2026/regency-drive-and-victory-lane-sewer-rehabilitation-projects"}, {"name": "https://www.wsscwater.com/events/project-outreach-event/2026/glenarden-roads-and-dodge-park-roads-sewer-rehabilitation", "title": "Glenarden Roads and Dodge Park Roads Sewer Rehabilitation Projects Community Meeting", "url": "https://www.wsscwater.com/events/project-outreach-event/2026/glenarden-roads-and-dodge-park-roads-sewer-rehabilitation"}, {"children": [{"name": "https://www.wsscwater.com/commission-public-meetings", "title": "Commission Public Meetings", "url": "https://www.wsscwater.com/commission-public-meetings"}], "name": "https://www.wsscwater.com/events/commission-meetings/2026/audit-committee-quarterly-meeting-february-2026", "title": "Audit Committee Quarterly Meeting - February 2026", "url": "https://www.wsscwater.com/events/commission-meetings/2026/audit-committee-quarterly-meeting-february-2026"}, {"name": "https://www.wsscwater.com/pipeline", "title": "Pipeline Quarterly Newsletter", "url": "https://www.wsscwater.com/pipeline"}], "name": "https://www.wsscwater.com/", "title": "Homepage", "url": "https://www.wsscwater.com/"}];
+        
+        // If we have multiple roots, pick the largest one or create a dummy root
+        let rootData;
+        if (treeData.length > 1) {
+            // Find the likely real root (usually the shortest URL or the one matching the domain)
+            // For now, let's just create a super-root if needed, or just allow the user to see the first big one.
+            // Let's create a synthetic root.
+            rootData = { "name": "ROOT", "title": "All Roots", "children": treeData };
+        } else if (treeData.length === 1) {
+            rootData = treeData[0];
+        } else {
+            document.body.innerHTML += "<p>No data found.</p>";
+            throw new Error("No data");
+        }
+
+        const width = window.innerWidth - 40;
+        const height = window.innerHeight - 100;
+
+        const svg = d3.select("#tree-container").append("svg")
+            .attr("width", width)
+            .attr("height", height)
+            .call(d3.zoom().on("zoom", (event) => {
+                g.attr("transform", event.transform);
+            }))
+            .append("g")
+            .attr("transform", "translate(100,0)"); // Start with some padding
+
+        const g = svg.append("g");
+
+        let i = 0,
+            duration = 750,
+            root;
+
+        // Declares a tree layout and assigns the size
+        const treeMap = d3.tree().nodeSize([25, 200]); # Height, Width spacing
+
+        // Assigns parent, children, height, depth
+        root = d3.hierarchy(rootData, function(d) { return d.children; });
+        root.x0 = height / 2;
+        root.y0 = 0;
+
+        // Collapse after the second level
+        if (root.children) {
+            root.children.forEach(collapse);
+        }
+
+        update(root);
+
+        function collapse(d) {
+            if(d.children) {
+                d._children = d.children;
+                d._children.forEach(collapse);
+                d.children = null;
+            }
+        }
+
+        function update(source) {
+
+            // Assigns the x and y position for the nodes
+            const treeData = treeMap(root);
+
+            // Compute the new tree layout
+            const nodes = treeData.descendants(),
+                links = treeData.links();
+
+            // Normalize for fixed-depth
+            nodes.forEach(function(d){ d.y = d.depth * 250 });
+
+            // ****************** Nodes section ******************
+
+            // Update the nodes...
+            const node = g.selectAll('g.node')
+                .data(nodes, function(d) {return d.id || (d.id = ++i); });
+
+            // Enter any new modes at the parent's previous position.
+            const nodeEnter = node.enter().append('g')
+                .attr('class', 'node')
+                .attr("transform", function(d) {
+                    return "translate(" + source.y0 + "," + source.x0 + ")";
+                })
+                .on('click', click);
+
+            // Add Circle for the nodes
+            nodeEnter.append('circle')
+                .attr('class', 'node')
+                .attr('r', 1e-6)
+                .style("fill", function(d) {
+                    return d._children ? "lightsteelblue" : "#fff";
+                });
+
+            // Add labels for the nodes
+            nodeEnter.append('text')
+                .attr("dy", ".35em")
+                .attr("x", function(d) {
+                    return d.children || d._children ? -13 : 13;
+                })
+                .attr("text-anchor", function(d) {
+                    return d.children || d._children ? "end" : "start";
+                })
+                .text(function(d) { return d.data.title || d.data.name; });
+            
+            // Tooltip for URL
+            nodeEnter.append('title').text(d => d.data.name);
+
+            // UPDATE
+            const nodeUpdate = node.merge(nodeEnter);
+
+            // Transition to the proper position for the node
+            nodeUpdate.transition()
+                .duration(duration)
+                .attr("transform", function(d) { 
+                    return "translate(" + d.y + "," + d.x + ")";
+                });
+
+            // Update the node attributes and style
+            nodeUpdate.select('circle.node')
+                .attr('r', 6)
+                .style("fill", function(d) {
+                    return d._children ? "lightsteelblue" : "#fff";
+                })
+                .attr('cursor', 'pointer');
+
+
+            // Remove any exiting nodes
+            const nodeExit = node.exit().transition()
+                .duration(duration)
+                .attr("transform", function(d) {
+                    return "translate(" + source.y + "," + source.x + ")";
+                })
+                .remove();
+
+            nodeExit.select('circle')
+                .attr('r', 1e-6);
+
+            nodeExit.select('text')
+                .style('fill-opacity', 1e-6);
+
+            // ****************** links section ******************
+
+            // Update the links...
+            const link = g.selectAll('path.link')
+                .data(links, function(d) { return d.id; });
+
+            // Enter any new links at the parent's previous position.
+            const linkEnter = link.enter().insert('path', "g")
+                .attr("class", "link")
+                .attr('d', function(d){
+                    const o = {x: source.x0, y: source.y0}
+                    return diagonal(o, o)
+                });
+
+            // UPDATE
+            const linkUpdate = link.merge(linkEnter);
+
+            // Transition back to the parent element position
+            linkUpdate.transition()
+                .duration(duration)
+                .attr('d', function(d){ return diagonal(d, d.parent) });
+
+            // Remove any exiting links
+            const linkExit = link.exit().transition()
+                .duration(duration)
+                .attr('d', function(d) {
+                    const o = {x: source.x, y: source.y}
+                    return diagonal(o, o)
+                })
+                .remove();
+
+            // Store the old positions for transition.
+            nodes.forEach(function(d){
+                d.x0 = d.x;
+                d.y0 = d.y;
+            });
+
+            // Creates a curved (diagonal) path from parent to the child nodes
+            function diagonal(s, d) {
+
+                path = `M ${s.y} ${s.x}
+                        C ${ (s.y + d.y) / 2 } ${s.x},
+                          ${ (s.y + d.y) / 2 } ${d.x},
+                          ${d.y} ${d.x}`
+
+                return path
+            }
+
+            // Toggle children on click.
+            function click(event, d) {
+                if (d.children) {
+                    d._children = d.children;
+                    d.children = null;
+                } else {
+                    d.children = d._children;
+                    d._children = null;
+                }
+                update(d);
+            }
+        }
+
+    </script>
+</body>
+</html>
+    
